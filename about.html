@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ant's Junk Removal — Same-Day Service NYC, Long Island & NJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & BASE ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Manrope', -apple-system, 'SF Pro Display', sans-serif;
+  background: #fff;
+  color: #1a1a1a;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── BRAND COLORS ──────────────────────────────────────────── */
+:root {
+  --green:        #1B9641;   /* brand primary */
+  --green-light:  #22C55E;
+  --green-glow:   rgba(27,150,65,0.18);
+  --yellow:       #FACC15;   /* brand accent */
+  --black:        #0A0A0A;
+  --near-black:   #111111;
+  --surface:      #161616;
+  --white:        #FFFFFF;
+  --off-white:    #F5F5F7;
+  --mid-gray:     #8A8A8F;
+  --border:       rgba(255,255,255,0.08);
+  --nav-h:        56px;
+}
+
+/* ─── NAV ────────────────────────────────────────────────────── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px;
+  background: rgba(10,10,10,0.78);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.35s;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.nav-logo img {
+  height: 34px; object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+.nav-links {
+  display: flex; align-items: center; gap: 28px; list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.78); text-decoration: none;
+  font-size: 13px; font-weight: 500; letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: #fff; }
+.nav-cta {
+  background: var(--green);
+  color: #fff !important;
+  padding: 8px 18px; border-radius: 22px;
+  font-weight: 700 !important; font-size: 13px !important;
+  transition: background 0.2s, transform 0.15s !important;
+}
+.nav-cta:hover { background: var(--green-light) !important; transform: scale(1.04); }
+
+/* ─── HERO ───────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 100svh; min-height: 680px;
+  display: flex; align-items: flex-end; justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+.hero-img {
+  position: absolute; inset: 0;
+  background: url('https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/mk3JPRgjGNF4NgOG/img_0091-Yg2yzxl3xvsElKrn.jpeg') center 35% / cover no-repeat;
+  transform: scale(1.06);
+  animation: heroScale 10s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+}
+@keyframes heroScale { to { transform: scale(1.0); } }
+.hero-grad {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.25) 0%,
+    rgba(0,0,0,0.05) 35%,
+    rgba(0,0,0,0.55) 70%,
+    rgba(0,0,0,0.92) 100%
+  );
+}
+.hero-body {
+  position: relative; z-index: 2;
+  padding: 0 24px 90px;
+  animation: riseIn 1.1s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+}
+@keyframes riseIn {
+  from { opacity:0; transform: translateY(36px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(27,150,65,0.22); border: 1px solid rgba(27,150,65,0.55);
+  color: #4ADE80; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 50px; margin-bottom: 26px;
+  backdrop-filter: blur(8px);
+}
+.hero-tag::before { content:'●'; font-size:8px; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero h1 {
+  font-size: clamp(44px, 8vw, 108px);
+  font-weight: 800; letter-spacing: -0.04em; line-height: 1.0;
+  color: #fff; margin-bottom: 22px;
+}
+.hero h1 .green-word {
+  background: linear-gradient(135deg, #4ADE80, #22C55E);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-sub {
+  font-size: clamp(17px,2.2vw,22px); font-weight: 300;
+  color: rgba(255,255,255,0.78); max-width: 560px; margin: 0 auto 40px;
+  line-height: 1.55;
+}
+.hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-hero-primary {
+  background: var(--green); color: #fff; text-decoration: none;
+  padding: 15px 34px; border-radius: 50px;
+  font-size: 16px; font-weight: 700; letter-spacing: -0.01em;
+  transition: all 0.22s; display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 24px rgba(27,150,65,0.45);
+}
+.btn-hero-primary:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(27,150,65,0.55); }
+.btn-hero-ghost {
+  background: rgba(255,255,255,0.1); color: #fff; text-decoration: none;
+  padding: 15px 34px; border-radius: 50px;
+  font-size: 16px; font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.22);
+  backdrop-filter: blur(8px);
+  transition: all 0.22s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-hero-ghost:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+.scroll-down {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: rgba(255,255,255,0.38); font-size: 10px; letter-spacing: 0.15em;
+  text-transform: uppercase; z-index: 2;
+  animation: bob 2.5s ease-in-out infinite;
+}
+@keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(10px)} }
+.scroll-down svg { width:20px; height:20px; }
+
+/* ─── TRUST BAR (dark) ───────────────────────────────────────── */
+.trust-bar {
+  background: var(--near-black);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.trust-cell {
+  padding: 44px 24px; text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.25s;
+}
+.trust-cell:last-child { border-right: none; }
+.trust-cell:hover { background: rgba(27,150,65,0.05); }
+.trust-num {
+  font-size: clamp(34px,4.5vw,54px); font-weight: 800;
+  letter-spacing: -0.04em; line-height: 1;
+  background: linear-gradient(135deg, #4ADE80, #FACC15);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 8px;
+}
+.trust-label { font-size: 13px; color: var(--mid-gray); font-weight: 500; letter-spacing: 0.02em; }
+
+/* ─── SECTION WRAPPERS ───────────────────────────────────────── */
+.sec-light { background: var(--off-white); }
+.sec-white { background: #fff; }
+.sec-dark  { background: var(--black); }
+.sec-surface { background: var(--surface); }
+
+.section-head {
+  text-align: center; padding: 100px 24px 56px; max-width: 680px; margin: 0 auto;
+}
+.eyebrow {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 16px;
+}
+.eyebrow-light { color: #4ADE80; }
+.section-head h2 {
+  font-size: clamp(30px,4vw,54px); font-weight: 800;
+  letter-spacing: -0.035em; line-height: 1.08; color: #1a1a1a;
+  margin-bottom: 18px;
+}
+.section-head h2.light { color: #f5f5f7; }
+.section-head p {
+  font-size: 19px; font-weight: 300; color: var(--mid-gray); line-height: 1.6;
+}
+.section-head p.light { color: rgba(245,245,247,0.6); }
+
+/* ─── SERVICES ───────────────────────────────────────────────── */
+.services-wrap { padding: 0 20px 100px; }
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 14px; max-width: 1160px; margin: 0 auto;
+}
+.svc-card {
+  background: #fff; border-radius: 22px; overflow: hidden;
+  position: relative; cursor: default;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+}
+.svc-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.12); }
+.svc-photo {
+  width: 100%; height: 220px; object-fit: cover; display: block;
+  transition: transform 0.6s;
+}
+.svc-card:hover .svc-photo { transform: scale(1.04); }
+.svc-body { padding: 28px 28px 32px; }
+.svc-icon { font-size: 26px; margin-bottom: 12px; display: block; }
+.svc-body h3 {
+  font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+  color: #1a1a1a; margin-bottom: 10px;
+}
+.svc-body p { font-size: 14px; color: var(--mid-gray); line-height: 1.65; }
+.svc-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  color: var(--green); font-size: 13px; font-weight: 700;
+  text-decoration: none; margin-top: 18px;
+  transition: gap 0.2s;
+}
+.svc-link:hover { gap: 9px; }
+.svc-tag {
+  position: absolute; top: 16px; left: 16px;
+  background: var(--green); color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 50px;
+}
+
+/* ─── FEATURE SPLIT ──────────────────────────────────────────── */
+.feature-split {
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; gap: 0;
+  max-width: 100%; overflow: hidden;
+}
+.feature-split.reverse { direction: rtl; }
+.feature-split.reverse > * { direction: ltr; }
+.feature-img-wrap {
+  position: relative; overflow: hidden;
+  aspect-ratio: 4/3;
+}
+.feature-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block; transition: transform 0.6s;
+}
+.feature-img-wrap:hover img { transform: scale(1.04); }
+.feature-text {
+  padding: 80px 72px;
+}
+.feature-text.dark-text { background: var(--black); }
+.feature-text.light-text { background: var(--off-white); }
+.feature-text h2 {
+  font-size: clamp(28px,3vw,46px); font-weight: 800;
+  letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 22px;
+}
+.feature-text h2.on-dark { color: #f5f5f7; }
+.feature-text h2.on-light { color: #1a1a1a; }
+.feature-text p {
+  font-size: 17px; font-weight: 300; line-height: 1.7; margin-bottom: 14px;
+}
+.feature-text p.on-dark { color: rgba(245,245,247,0.65); }
+.feature-text p.on-light { color: var(--mid-gray); }
+.feature-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 15px; font-weight: 700; text-decoration: none;
+  margin-top: 18px; transition: gap 0.2s;
+}
+.feature-cta.green { color: #4ADE80; }
+.feature-cta.dark-link { color: var(--green); }
+.feature-cta:hover { gap: 10px; }
+
+/* ─── GALLERY ────────────────────────────────────────────────── */
+.gallery-section { background: var(--black); padding: 0 0 100px; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 280px 280px;
+  gap: 6px;
+  max-width: 100%;
+}
+.gal-item { overflow: hidden; cursor: default; position: relative; }
+.gal-item img { width:100%; height:100%; object-fit:cover; display:block; transition: transform 0.5s; }
+.gal-item:hover img { transform: scale(1.06); }
+.gal-span-2 { grid-column: span 2; }
+.gal-span-3 { grid-column: span 3; }
+.gal-row-2 { grid-row: span 2; }
+.gal-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.3s;
+  display: flex; align-items: flex-end; padding: 20px;
+}
+.gal-item:hover .gal-overlay { opacity: 1; }
+.gal-overlay span {
+  color: #fff; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  background: var(--green); padding: 5px 12px; border-radius: 50px;
+}
+
+/* ─── ABOUT / STORY ──────────────────────────────────────────── */
+.about-section {
+  background: var(--black);
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: stretch; overflow: hidden;
+}
+.about-photo {
+  position: relative; min-height: 620px; overflow: hidden;
+}
+.about-photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  object-position: center top; display: block;
+}
+.about-photo::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to right, transparent 60%, var(--black) 100%);
+}
+.about-content {
+  padding: 90px 72px 90px 60px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.about-content .eyebrow { color: #4ADE80; margin-bottom: 18px; display: block; }
+.about-content h2 {
+  font-size: clamp(30px,3vw,48px); font-weight: 800;
+  letter-spacing: -0.035em; color: #f5f5f7; line-height: 1.1; margin-bottom: 26px;
+}
+.about-content p {
+  font-size: 16px; font-weight: 300; color: rgba(245,245,247,0.65);
+  line-height: 1.75; margin-bottom: 16px;
+}
+.about-content blockquote {
+  border-left: 3px solid var(--green);
+  padding: 14px 20px; margin: 24px 0;
+  font-size: 18px; font-style: italic;
+  color: rgba(245,245,247,0.88); font-weight: 300;
+  background: rgba(27,150,65,0.08); border-radius: 0 12px 12px 0;
+}
+.btn-green {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--green); color: #fff; text-decoration: none;
+  padding: 14px 30px; border-radius: 50px;
+  font-size: 15px; font-weight: 700;
+  transition: all 0.22s; width: fit-content;
+  box-shadow: 0 4px 20px rgba(27,150,65,0.4);
+}
+.btn-green:hover { background: var(--green-light); transform: translateY(-2px); }
+
+/* ─── HOW IT WORKS ───────────────────────────────────────────── */
+.how-section { background: var(--off-white); padding: 0 24px 100px; }
+.steps-row {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 14px; max-width: 1100px; margin: 0 auto;
+}
+.step-card {
+  background: #fff; border-radius: 20px; padding: 40px 28px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1.5px solid transparent;
+}
+.step-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+  border-color: rgba(27,150,65,0.2);
+}
+.step-num-wrap {
+  width: 58px; height: 58px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), #4ADE80);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+  font-size: 22px; font-weight: 800; color: #fff;
+  box-shadow: 0 6px 20px rgba(27,150,65,0.4);
+}
+.step-card h4 {
+  font-size: 18px; font-weight: 800; letter-spacing: -0.015em;
+  color: #1a1a1a; margin-bottom: 10px;
+}
+.step-card p { font-size: 14px; color: var(--mid-gray); line-height: 1.65; }
+
+/* ─── FAQ ────────────────────────────────────────────────────── */
+.faq-section { background: var(--black); padding: 0 24px 100px; }
+.faq-list {
+  max-width: 760px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.faq-item {
+  background: rgba(255,255,255,0.04);
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: border-color 0.2s;
+}
+.faq-item.open { border-color: rgba(27,150,65,0.4); }
+.faq-q {
+  width: 100%; background: none; border: none; color: #f5f5f7;
+  text-align: left; font-family: inherit;
+  font-size: 16px; font-weight: 600;
+  padding: 22px 24px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: #4ADE80; }
+.faq-icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(27,150,65,0.2); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.3s, background 0.2s;
+  font-size: 18px; color: var(--green-light);
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); background: var(--green); color: #fff; }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.3s;
+  font-size: 15px; color: rgba(245,245,247,0.65);
+  line-height: 1.75; font-weight: 300;
+}
+.faq-item.open .faq-a { max-height: 300px; }
+.faq-a-inner { padding: 0 24px 22px; }
+
+/* ─── AREAS ──────────────────────────────────────────────────── */
+.areas-section { background: var(--off-white); padding: 0 24px 100px; }
+.areas-grid {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  justify-content: center; max-width: 900px; margin: 0 auto;
+}
+.area-chip {
+  background: #fff; border-radius: 50px;
+  padding: 16px 32px; font-size: 17px; font-weight: 700;
+  color: #1a1a1a; letter-spacing: -0.01em;
+  display: flex; align-items: center; gap: 10px;
+  border: 2px solid transparent;
+  transition: all 0.25s;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.area-chip:hover { border-color: var(--green); color: var(--green); transform: scale(1.04); }
+
+/* ─── CTA BAND ───────────────────────────────────────────────── */
+.cta-band {
+  position: relative; overflow: hidden;
+  height: 480px; display: flex; align-items: center; justify-content: center;
+  text-align: center;
+}
+.cta-bg {
+  position: absolute; inset: 0;
+  background: url('https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/mk3JPRgjGNF4NgOG/img_0091-Yg2yzxl3xvsElKrn.jpeg')
+    center 60% / cover no-repeat;
+}
+.cta-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.72);
+}
+.cta-content { position: relative; z-index: 2; padding: 0 24px; }
+.cta-content h2 {
+  font-size: clamp(32px,5vw,68px); font-weight: 800;
+  letter-spacing: -0.04em; color: #fff; line-height: 1.05; margin-bottom: 20px;
+}
+.cta-content h2 span {
+  background: linear-gradient(135deg, #4ADE80, #FACC15);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.cta-content p {
+  font-size: 20px; color: rgba(255,255,255,0.75); margin-bottom: 38px;
+  font-weight: 300;
+}
+.cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-yellow {
+  background: var(--yellow); color: #111; text-decoration: none;
+  padding: 16px 36px; border-radius: 50px;
+  font-size: 17px; font-weight: 800; letter-spacing: -0.02em;
+  transition: all 0.22s; display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 24px rgba(250,204,21,0.45);
+}
+.btn-yellow:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 36px rgba(250,204,21,0.55); }
+.btn-outline-white {
+  background: transparent; color: #fff; text-decoration: none;
+  padding: 16px 36px; border-radius: 50px;
+  font-size: 17px; font-weight: 700;
+  border: 2px solid rgba(255,255,255,0.35);
+  transition: all 0.22s;
+}
+.btn-outline-white:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+/* ─── CONTACT ────────────────────────────────────────────────── */
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; max-width: 100%;
+}
+.contact-info {
+  background: var(--green); padding: 90px 72px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.contact-info h2 {
+  font-size: clamp(28px,3vw,46px); font-weight: 800;
+  letter-spacing: -0.035em; color: #fff; line-height: 1.1; margin-bottom: 20px;
+}
+.contact-info p {
+  font-size: 17px; color: rgba(255,255,255,0.8); font-weight: 300;
+  line-height: 1.65; margin-bottom: 40px;
+}
+.info-item {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
+}
+.info-icon {
+  width: 50px; height: 50px; border-radius: 14px;
+  background: rgba(255,255,255,0.18); display: flex; align-items: center;
+  justify-content: center; font-size: 22px; flex-shrink: 0;
+}
+.info-item a, .info-item span {
+  color: #fff; text-decoration: none; font-size: 18px; font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.info-item a:hover { text-decoration: underline; }
+.info-hours {
+  background: rgba(255,255,255,0.14); border-radius: 16px;
+  padding: 20px 24px; margin-top: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.info-hours-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #4ADE80; flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(74,222,128,0.2);
+  animation: pulse 2s infinite;
+}
+.info-hours span { color: rgba(255,255,255,0.9); font-size: 15px; font-weight: 600; }
+
+.contact-form-wrap { background: var(--off-white); padding: 90px 72px; }
+.contact-form-wrap h3 {
+  font-size: 26px; font-weight: 800; letter-spacing: -0.025em;
+  color: #1a1a1a; margin-bottom: 32px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { margin-bottom: 14px; }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%; background: #fff;
+  border: 1.5px solid #E0E0E5; border-radius: 14px;
+  padding: 15px 18px; font-size: 15px; font-family: inherit;
+  color: #1a1a1a; outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s; appearance: none;
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color: #b0b0b5; }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(27,150,65,0.12);
+}
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-submit {
+  width: 100%; background: var(--green); color: #fff;
+  border: none; border-radius: 14px; padding: 17px;
+  font-size: 16px; font-weight: 800; font-family: inherit;
+  cursor: pointer; letter-spacing: -0.01em;
+  transition: all 0.22s; margin-top: 6px;
+  box-shadow: 0 4px 20px rgba(27,150,65,0.35);
+}
+.form-submit:hover { background: var(--green-light); transform: translateY(-1px); }
+
+/* ─── FOOTER ─────────────────────────────────────────────────── */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-top {
+  display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr;
+  gap: 56px; max-width: 1100px; margin: 0 auto;
+  padding: 70px 24px 56px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.footer-brand img {
+  height: 36px; filter: brightness(0) invert(1);
+  object-fit: contain; display: block; margin-bottom: 18px;
+}
+.footer-brand p {
+  font-size: 14px; color: rgba(255,255,255,0.38);
+  line-height: 1.75; max-width: 280px; margin-bottom: 24px;
+}
+.footer-social { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.5); text-decoration: none; font-size: 16px;
+  transition: all 0.2s;
+}
+.social-btn:hover { background: var(--green); border-color: var(--green); color: #fff; }
+.footer-col h4 {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(255,255,255,0.9);
+  margin-bottom: 18px;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 11px; }
+.footer-col ul a {
+  color: rgba(255,255,255,0.4); text-decoration: none;
+  font-size: 14px; transition: color 0.2s;
+}
+.footer-col ul a:hover { color: #4ADE80; }
+.footer-bottom {
+  max-width: 1100px; margin: 0 auto; padding: 22px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: rgba(255,255,255,0.28); flex-wrap: wrap; gap: 10px;
+}
+.footer-badge {
+  background: rgba(27,150,65,0.12); border: 1px solid rgba(27,150,65,0.3);
+  color: #4ADE80; padding: 4px 12px; border-radius: 50px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+}
+
+/* ─── SCROLL REVEAL ──────────────────────────────────────────── */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.25,0.46,0.45,0.94),
+              transform 0.75s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.reveal.in { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.08s; }
+.d2 { transition-delay: 0.16s; }
+.d3 { transition-delay: 0.24s; }
+.d4 { transition-delay: 0.32s; }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .trust-bar { grid-template-columns: repeat(2,1fr); }
+  .trust-cell:nth-child(2) { border-right: none; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .feature-split, .feature-split.reverse { grid-template-columns: 1fr; direction: ltr; }
+  .feature-split .feature-img-wrap { aspect-ratio: 16/9; }
+  .feature-split.reverse .feature-img-wrap { order: -1; }
+  .about-section { grid-template-columns: 1fr; }
+  .about-photo { min-height: 360px; }
+  .about-content { padding: 60px 32px; }
+  .feature-text { padding: 56px 40px; }
+  .steps-row { grid-template-columns: 1fr 1fr; }
+  .contact-wrap { grid-template-columns: 1fr; }
+  .contact-info, .contact-form-wrap { padding: 60px 36px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: repeat(3,1fr); grid-template-rows: auto; }
+  .gal-span-2, .gal-span-3, .gal-row-2 { grid-column: auto; grid-row: auto; }
+}
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .steps-row { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 36px; }
+  .gallery-grid { grid-template-columns: repeat(2,1fr); }
+  .trust-bar { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+
+<style>body { background: var(--black); }</style>
+<!-- ══════════════════════════════════════════════ NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="index.html">
+    <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop,q=95/mk3JPRgjGNF4NgOG/logo-2-AoPJRo8QBgsrjB7w.png" alt="Ant's Junk Removal">
+  </a>
+  <ul class="nav-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="index.html#work">Our Work</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="about.html#faq">FAQ</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="tel:3477756146" class="nav-cta">📞 (347) 775-6146</a></li>
+  </ul>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════ ABOUT ANTHONY -->
+<section class="about-section" id="about">
+  <div class="about-photo">
+    <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768/mk3JPRgjGNF4NgOG/img_0079-m7VbOob2wKT4w0yp.jpeg" alt="Anthony, founder of Ant's Junk Removal">
+  </div>
+  <div class="about-content">
+    <span class="eyebrow">Our Story</span>
+    <h2 class="reveal">Built by a New Yorker.<br>For New Yorkers.</h2>
+    <p class="reveal d1">My name is Anthony — I'm 24, born and raised in New York City. I've always had a strong work ethic and a passion for helping people clean up and move forward.</p>
+    <blockquote class="reveal d2">"That drive is exactly how Ant's Junk Removal was born."</blockquote>
+    <p class="reveal d2">We offer fast, reliable, and affordable junk removal and demolition services for homes, businesses, and construction sites. This business is my way of turning passion into a real service for my community.</p>
+    <p class="reveal d3">I take pride in doing honest, reliable work that makes a real difference — and that means transparent pricing, showing up on time, and leaving every space cleaner than we found it.</p>
+    <a href="contact.html" class="btn-green reveal d3">Work with Anthony →</a>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════ FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-head reveal">
+    <span class="eyebrow eyebrow-light">FAQ</span>
+    <h2 class="light">Got questions?<br>We've got answers.</h2>
+  </div>
+  <div class="faq-list">
+
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        What services do you offer?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">We provide junk removal and demolition services for homes, businesses, and construction sites — including furniture, appliances, yard waste, construction debris, and full property cleanouts.</div></div>
+    </div>
+
+    <div class="faq-item reveal d1">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        How do you price your services?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">We offer honest, transparent pricing based on the volume and type of junk being removed. No hidden fees — ever. You'll know the price before we start.</div></div>
+    </div>
+
+    <div class="faq-item reveal d1">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        How quickly can you respond?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">We strive to offer same-day or next-day service across our entire service area. Call us and we'll do our best to fit you in today.</div></div>
+    </div>
+
+    <div class="faq-item reveal d2">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        What areas do you serve?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">We serve all five boroughs of New York City (Bronx, Queens, Brooklyn, Manhattan, Staten Island), all of Long Island (Nassau and Suffolk counties), and major cities and communities throughout New Jersey.</div></div>
+    </div>
+
+    <div class="faq-item reveal d2">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        Do you recycle the items you remove?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Yes — we prioritize eco-friendly disposal. We donate usable items to local organizations that can put them to good use, recycle what's eligible, and properly dispose of the rest to keep our community clean and safe.</div></div>
+    </div>
+
+    <div class="faq-item reveal d3">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        Are you locally owned and operated?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Yes! Ant's Junk Removal is 100% locally owned and operated by Anthony, a lifelong New York City resident who is dedicated to serving his community with honest, reliable work.</div></div>
+    </div>
+
+    <div class="faq-item reveal d3">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        What are your hours?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">We operate Monday through Sunday, 24 hours a day. Need an early morning or late evening pickup? Just call us — we'll make it work.</div></div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════ FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop,q=95/mk3JPRgjGNF4NgOG/logo-2-AoPJRo8QBgsrjB7w.png" alt="Ant's Junk Removal">
+      <p>Fast, affordable, and reliable junk removal for homes and businesses across the New York metropolitan area. Locally owned by Anthony.</p>
+      <div class="footer-social">
+        <a href="tel:3477756146" class="social-btn" title="Call">📞</a>
+        <a href="mailto:antsjunkremovalllc@gmail.com" class="social-btn" title="Email">✉️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Residential</a></li>
+        <li><a href="services.html">Commercial</a></li>
+        <li><a href="services.html">Yard & Outdoor</a></li>
+        <li><a href="services.html">Construction Debris</a></li>
+        <li><a href="services.html">Demolition</a></li>
+        <li><a href="services.html">Appliances</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Service Areas</h4>
+      <ul>
+        <li><a href="index.html">New York City</a></li>
+        <li><a href="index.html">Brooklyn</a></li>
+        <li><a href="index.html">Queens</a></li>
+        <li><a href="index.html">The Bronx</a></li>
+        <li><a href="index.html">Long Island</a></li>
+        <li><a href="index.html">New Jersey</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Anthony</a></li>
+        <li><a href="index.html#work">Our Work</a></li>
+        <li><a href="about.html#faq">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="tel:3477756146">(347) 775-6146</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Ant's Junk Removal LLC — All rights reserved.</span>
+    <span class="footer-badge">⚡ Same-Day Available</span>
+    <span>NYC · Long Island · New Jersey</span>
+  </div>
+</footer>
+
+
+<script>
+/* ── Scroll reveal ── */
+const revealEls = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => ro.observe(el));
+
+/* ── Nav scroll tint ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.style.background = window.scrollY > 80
+    ? 'rgba(0,0,0,0.95)'
+    : 'rgba(10,10,10,0.78)';
+});
+
+/* ── FAQ accordion ── */
+function toggleFAQ(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+/* ── Smooth anchor scroll ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>
